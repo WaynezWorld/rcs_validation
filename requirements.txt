@@ -1,0 +1,5 @@
+# Requirements for rcs_validation
+pandas>=1.5.0
+numpy>=1.24.0
+pyyaml>=6.0
+python-dotenv>=1.0.0

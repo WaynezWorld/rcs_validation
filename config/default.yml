@@ -1,0 +1,47 @@
+# Validation module config — used by run_validation.py
+# Only the sections needed for data validation and segment filtering.
+
+# Data source column names (must match your input CSV headers)
+data_source:
+  key_columns:
+    - "Profit Center"
+  amount_column: "Actual"
+  date_column: "Year Period"
+
+# Validation rules
+validation:
+  enabled: true
+  rules:
+    - name: "non_negative_revenue"
+      enabled: true
+      column: "Actual"
+      threshold: 0
+    - name: "no_missing_dates"
+      enabled: true
+      column: "Year Period"
+    - name: "no_missing_segments"
+      enabled: true
+      column: "Profit Center"
+    - name: "min_history_length"
+      enabled: true
+      min_months: 12
+
+# Segment eligibility filter
+segment_filter:
+  enabled: true
+  min_avg_monthly_revenue: 5000.0   # exclude segments below this avg monthly revenue
+  min_recent_months: 12             # must have this many months in the recent window
+  recent_window_months: 24          # "recent" = last N months
+  trailing_avg_months: 6
+  exclude_list: []                  # always exclude these segments
+  include_list: []                  # if non-empty, only include these segments
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/rct_forecast.log"
+
+# Output
+output:
+  results_path: "results/"
